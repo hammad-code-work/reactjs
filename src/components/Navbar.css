@@ -1,0 +1,49 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Increased vertical padding to 20px to make it "bigger" */
+  padding: 10px 6%; 
+  background-color: #111;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  /* Removed fixed height so padding can dictate the size */
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-img {
+  height: 60px; /* Slightly larger logo to match bigger navbar */
+  width: auto;
+  border-radius: 5px;
+}
+
+.brand-name {
+  font-size: 1.3rem; /* Slightly larger text */
+  font-weight: bold;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  /* Increased gap from 25px to 50px for more breathing room */
+  gap: 50px; 
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: 0.3s;
+  padding: 5px 0;
+}
+
+.nav-links a:hover {
+  color: #e63946;
+}
