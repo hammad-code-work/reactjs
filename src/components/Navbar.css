@@ -1,49 +1,105 @@
+/* Navbar Container - Deep Luxury Gradient */
 .navbar {
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Modern deep gradient */
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2); /* Subtle gold border */
+}
+
+.navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  /* Increased vertical padding to 20px to make it "bigger" */
-  padding: 10px 6%; 
-  background-color: #111;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-  /* Removed fixed height so padding can dictate the size */
+  width: 92%;
+  max-width: 1300px;
 }
 
+/* Logo Section */
 .logo-section {
   display: flex;
   align-items: center;
-  gap: 15px;
+  text-decoration: none;
+  gap: 12px;
 }
 
 .logo-img {
-  height: 60px; /* Slightly larger logo to match bigger navbar */
-  width: auto;
-  border-radius: 5px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%; /* Circular logo looks more modern */
+  border: 2px solid #d4af37;
+  object-fit: cover;
 }
 
 .brand-name {
-  font-size: 1.3rem; /* Slightly larger text */
-  font-weight: bold;
-  color: white;
+  font-size: 1.6rem;
+  color: #ffffff; /* White text for dark bg */
+  font-weight: 800;
   letter-spacing: 1px;
 }
 
+.brand-name span {
+  color: #d4af37; 
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* Navigation Links - The Modern Button Look */
 .nav-links {
   display: flex;
   list-style: none;
-  /* Increased gap from 25px to 50px for more breathing room */
-  gap: 50px; 
+  align-items: center;
+  gap: 15px; /* Tighter gap for button style */
 }
 
-.nav-links a {
+/* Home, Women, Kids Styling */
+.nav-links li a:not(.nav-cta a) {
   text-decoration: none;
-  color: white;
-  font-size: 1.1rem;
+  color: #e0e0e0;
   font-weight: 500;
-  transition: 0.3s;
-  padding: 5px 0;
+  font-size: 0.95rem;
+  padding: 10px 22px;
+  border-radius: 50px; /* Pill shape */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
 }
 
-.nav-links a:hover {
-  color: #e63946;
+/* Latest "Active/Hover" Effect */
+.nav-links li a:not(.nav-cta a):hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Active Class (If using NavLink) */
+.nav-links li a.active {
+  background: #d4af37;
+  color: #000 !important;
+  font-weight: 600;
+}
+
+/* Contact Us Button - Specialized Style */
+.nav-cta a {
+  background: #d4af37; /* Gold background */
+  color: #000 !important;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-left: 10px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.nav-cta a:hover {
+  background-color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
 }
