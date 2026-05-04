@@ -1,105 +1,225 @@
-/* Navbar Container - Deep Luxury Gradient */
 .navbar {
-  height: 80px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* Modern deep gradient */
-  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2); /* Subtle gold border */
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: transparent;
+  transition: background 0.4s, box-shadow 0.4s, backdrop-filter 0.4s;
+}
+.navbar.scrolled {
+  background: rgba(245,240,232,0.98);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(26,23,20,0.1);
 }
 
-.navbar-container {
+/* Force dark text when scrolled — overrides hero white */
+.navbar.scrolled .nav-link {
+  color: var(--ink-soft);
+}
+
+.navbar.scrolled .logo-serif {
+  color: var(--ink);
+}
+
+.navbar.scrolled .cart-btn {
+  color: var(--ink);
+}
+
+.navbar.scrolled .hamburger span {
+  background: var(--ink);
+}
+.navbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 70px;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  width: 92%;
-  max-width: 1300px;
 }
-
-/* Logo Section */
-.logo-section {
+.navbar-logo {
+  background: none;
+  border: none;
   display: flex;
   align-items: center;
-  text-decoration: none;
-  gap: 12px;
+  gap: 6px;
+  cursor: pointer;
 }
-
-.logo-img {
-  width: 48px;
+.navbar-logo-img {
   height: 48px;
-  border-radius: 50%; /* Circular logo looks more modern */
-  border: 2px solid #d4af37;
+  width: 48px;
   object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  transition: border-color 0.2s;
 }
 
-.brand-name {
-  font-size: 1.6rem;
-  color: #ffffff; /* White text for dark bg */
-  font-weight: 800;
-  letter-spacing: 1px;
+.navbar-logo-img:hover {
+  border-color: var(--gold-light);
 }
-
-.brand-name span {
-  color: #d4af37; 
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-}
-
-/* Navigation Links - The Modern Button Look */
-.nav-links {
-  display: flex;
-  list-style: none;
-  align-items: center;
-  gap: 15px; /* Tighter gap for button style */
-}
-
-/* Home, Women, Kids Styling */
-.nav-links li a:not(.nav-cta a) {
-  text-decoration: none;
-  color: #e0e0e0;
-  font-weight: 500;
-  font-size: 0.95rem;
-  padding: 10px 22px;
-  border-radius: 50px; /* Pill shape */
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid transparent;
-}
-
-/* Latest "Active/Hover" Effect */
-.nav-links li a:not(.nav-cta a):hover {
-  background: rgba(212, 175, 55, 0.1);
-  color: #d4af37;
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
-  transform: translateY(-2px);
-}
-
-/* Active Class (If using NavLink) */
-.nav-links li a.active {
-  background: #d4af37;
-  color: #000 !important;
+.logo-serif {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
   font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.5px;
 }
-
-/* Contact Us Button - Specialized Style */
-.nav-cta a {
-  background: #d4af37; /* Gold background */
-  color: #000 !important;
-  padding: 12px 25px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.9rem;
+.logo-dot {
+  font-size: 8px;
+  color: var(--gold);
+  line-height: 1;
+}
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 3.5rem;
+}
+/* Default (scrolled) state — dark text */
+.nav-link {
+  background: none;
+  border: none;
+  font-size: 13px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-left: 10px;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  color: var(--ink-soft);
+  font-weight: 500;
+  padding: 4px 0;
+  position: relative;
+  transition: color 0.3s;
 }
 
-.nav-cta a:hover {
-  background-color: #ffffff;
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+
+/* When NOT scrolled — white text over dark hero */
+.navbar:not(.scrolled) .nav-link {
+  color: rgba(245, 240, 232, 0.85);
 }
+
+.navbar:not(.scrolled) .logo-serif {
+  color: var(--cream);
+}
+
+.navbar:not(.scrolled) .cart-btn {
+  color: var(--cream);
+}
+
+.navbar:not(.scrolled) .hamburger span {
+  background: var(--cream);
+}
+
+/* Hover still works */
+.navbar:not(.scrolled) .nav-link:hover {
+  color: #ffffff;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-link:hover, .nav-link.active { color: var(--ink); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.navbar-actions { display: flex; align-items: center; gap: 1rem; }
+.cart-btn {
+  background: none;
+  border: none;
+  position: relative;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+}
+.cart-btn:hover { color: var(--gold); }
+.cart-badge {
+  position: absolute;
+  top: -4px; right: -4px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--ink);
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--cream);
+  border-top: none;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.mobile-menu.open { max-height: 300px; }
+.mobile-link {
+  background: none;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+}
+@media (max-width: 768px) {
+  .navbar-inner {
+    padding: 0 0.5rem; /* Tiny side padding to maximize usable width */
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 1.2rem; /* Increased space between buttons */
+    margin: 0 auto; /* Centers the links group if there is room */
+  }
+
+  .nav-link {
+    font-size: 11px;
+    padding: 8px 4px; /* Vertical padding makes them easier to tap */
+    letter-spacing: 1px;
+  }
+
+  .navbar-brand-text {
+    display: flex;
+    flex-direction: column;
+    margin-right: 5px; /* Tiny buffer after the brand name */
+  }
+
+  .logo-serif {
+    font-size: 0.85rem;
+  }
+
+  .navbar-actions {
+    gap: 0.8rem; /* Space between Cart and Hamburger */
+  }
+}
+
+
+/* If the screen is very narrow, we slightly reduce gaps so they don't wrap */
+@media (max-width: 400px) {
+  .navbar-links {
+    gap: 0.8rem; 
+  }
+  .logo-serif {
+    font-size: 0.75rem;
+  }
+}
+
